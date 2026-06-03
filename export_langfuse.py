@@ -204,6 +204,12 @@ def extract_text(value):
     
     # 2. Dictionary fallback search
     if isinstance(value, dict):
+        clarification = value.get("clarification")
+        if isinstance(clarification, dict) and "clarification_question" in clarification:
+            val = clarification["clarification_question"]
+            if isinstance(val, str) and val.strip():
+                return val.strip()
+                
         for key in ["text", "input", "output", "query", "response", "answer", "question", "prompt", "message", "completion", "content"]:
             if key in value and isinstance(value[key], str):
                 return value[key].strip()
@@ -250,6 +256,8 @@ def process_exports(traces, generations, scores):
         trace_id = s.get("traceId")
         score_name = s.get("name")
         if trace_id and score_name:
+            if "feedback" not in score_name.lower():
+                continue
             unique_score_names.add(score_name)
             trace_scores = scores_by_trace.setdefault(trace_id, {})
             # Overwrite with newer score if present
@@ -266,6 +274,9 @@ def process_exports(traces, generations, scores):
     for trace in traces:
         trace_id = trace.get("id")
         trace_name = trace.get("name", "")
+        
+        if trace_name == "litellm-acompletion" or trace_name.startswith("Question:"):
+            continue
                 
         # 1. Answer extraction
         # Try trace output
@@ -302,7 +313,6 @@ def process_exports(traces, generations, scores):
             flattened_scores[f"score_{score_name}_comment"] = score_data.get("comment", "")
             
         record = {
-            "trace_id": trace_id,
             "timestamp": trace.get("timestamp"),
             "user_id": trace.get("userId", ""),
             "session_id": trace.get("sessionId", ""),
@@ -323,7 +333,6 @@ def write_csv(records, score_names, base_filename):
     
     # Establish header structure
     headers = [
-        "trace_id", 
         "timestamp", 
         "user_id", 
         "session_id", 
