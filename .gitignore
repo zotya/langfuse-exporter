@@ -1,0 +1,24 @@
+# Credentials & Configurations
+.env
+config.json
+
+# Local exports (CSV, JSON, JSONL)
+*.csv
+*.json
+*.jsonl
+!config.json.example
+
+# Python environment & cache
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+
+# IDEs & System files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

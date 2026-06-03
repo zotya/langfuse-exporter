@@ -1,0 +1,22 @@
+{
+  "_comment_title": "Langfuse Export Configuration Options",
+  
+  "_comment_conn": "Connection Settings (optional, env variables take precedence)",
+  "host": "https://cloud.langfuse.com",
+  "public_key": "pk-lf-...",
+  "secret_key": "sk-lf-...",
+  
+  "_comment_time": "Timeframe Filters (use relative period OR explicit dates)",
+  "period": "7d",
+  "from_date": null,
+  "to_date": null,
+  
+  "_comment_user": "User Filters (comma-separated list or null)",
+  "user_ids": "user_123,user_456",
+  
+  "_comment_formats": "Export Formats (comma-separated list, e.g., 'csv', 'csv,jsonl')",
+  "formats": "csv,json,jsonl",
+  
+  "_comment_output": "Output Filename Base (creates basename.csv, basename.json, etc.)",
+  "output": "langfuse_export"
+}
